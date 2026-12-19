@@ -1,4 +1,4 @@
-const CACHE_NAME = "taskora-static-v3";
+const CACHE_NAME = "taskora-static-v4";
 
 const CORE_ASSETS = [
   "./",
