@@ -1,0 +1,83 @@
+/* Smartphone besar & Tablet kecil */
+@media (min-width: 640px) {
+  .profile-chip__name {
+    display: inline;
+  }
+
+  .topbar,
+  .main-content {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  .floating-bottom-nav {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+/* Tablet (768px - 1023px): adaptif dengan drawer sidebar & 2x2 stats */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-shell[data-sidebar-open="true"] .sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: var(--z-drawer);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .app-shell[data-sidebar-open="true"] .sidebar-backdrop {
+    display: block;
+  }
+
+  .main-content {
+    padding-bottom: calc(var(--bottom-nav-height) + var(--space-8));
+  }
+}
+
+/* Desktop & Laptop (>= 1024px): perluasan desain mobile dengan sidebar tetap & multi-kolom */
+@media (min-width: 1024px) {
+  .sidebar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+
+  .mobile-menu-btn,
+  .sidebar-backdrop,
+  .floating-bottom-nav {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .main-content {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+}
+@media (max-width: 1023px) {
+  .app-shell[data-sidebar-open="true"] .sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: calc(var(--z-backdrop) + 10);
+    background: var(--glass-nav-bg);
+    backdrop-filter: blur(var(--blur-nav));
+    -webkit-backdrop-filter: blur(var(--blur-nav));
+  }
+}

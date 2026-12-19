@@ -1,0 +1,23 @@
+{
+  "name": "TASKORA — Personal Assignment Management System",
+  "short_name": "TASKORA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#123B3A",
+  "theme_color": "#123B3A",
+  "icons": [
+    {
+      "src": "./icons/icon-192.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

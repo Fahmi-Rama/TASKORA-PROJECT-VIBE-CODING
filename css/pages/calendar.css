@@ -1,0 +1,206 @@
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.cal-mode-switch {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.cal-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cal-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-day-cell {
+  min-height: 52px;
+  padding: 6px 4px;
+  border-radius: var(--radius-xs);
+  background: var(--glass-surface-subcard);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  min-width: 0;
+}
+
+.cal-day-cell.is-outside {
+  opacity: 0.42;
+}
+
+.cal-day-cell.is-today {
+  border-color: rgba(189, 233, 217, 0.55);
+}
+
+.cal-day-cell.is-selected {
+  background: rgba(189, 233, 217, 0.22);
+  border-color: var(--color-mint);
+}
+
+.cal-indicators {
+  display: inline-flex;
+  gap: 4px;
+  min-height: 6px;
+}
+
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+}
+
+.cal-dot--deadline {
+  background: var(--color-amber);
+}
+
+.cal-dot--reminder {
+  background: var(--color-mint);
+}
+
+.cal-week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: var(--space-2);
+}
+
+.cal-week-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--glass-surface-subcard);
+  border: 1px solid rgba(233, 243, 239, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cal-week-card.is-selected {
+  border-color: var(--color-mint);
+  background: rgba(189, 233, 217, 0.2);
+}
+
+.cal-week-card__day,
+.cal-week-card__meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Kanban Board */
+.board-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.board-column {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.board-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.board-column__title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.board-column__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 96px;
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.board-column__body.is-drag-over {
+  background: rgba(189, 233, 217, 0.14);
+  outline: 1px dashed var(--color-mint);
+}
+
+.board-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(233, 243, 239, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: grab;
+}
+
+.board-card.is-dragging {
+  opacity: 0.55;
+}
+
+.board-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.board-empty {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .board-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+  }
+}

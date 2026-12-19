@@ -1,0 +1,127 @@
+.analytics-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.analytics-stats-grid {
+  margin-bottom: 0;
+}
+
+.completion-banner {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.completion-banner__rate {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-mint);
+  letter-spacing: -0.03em;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Grafik batang 7 hari terakhir */
+.activity-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: end;
+  padding-top: var(--space-2);
+}
+
+.activity-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.activity-col__value {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.activity-col__track {
+  width: 100%;
+  max-width: 34px;
+  height: 120px;
+  border-radius: var(--radius-pill);
+  background: rgba(233, 243, 239, 0.1);
+  display: flex;
+  align-items: flex-end;
+  padding: 3px;
+}
+
+.activity-col__bar {
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: rgba(189, 233, 217, 0.45);
+  transition: height var(--transition-base);
+}
+
+.activity-col__bar.is-peak {
+  background: linear-gradient(180deg, var(--color-mint), var(--color-teal));
+}
+
+.activity-col__label {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* Distribusi Kategori & Status */
+.dist-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dist-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dist-row__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.dist-row__label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dist-row__meta {
+  color: var(--text-muted);
+}
+
+.dist-fill--submitted {
+  background: linear-gradient(90deg, var(--color-teal), var(--color-amber));
+}
+
+.dist-fill--completed {
+  background: linear-gradient(90deg, var(--color-teal), var(--color-mint));
+}
+
+@media (min-width: 1024px) {
+  .analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

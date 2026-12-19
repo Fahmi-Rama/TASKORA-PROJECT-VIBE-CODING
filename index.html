@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123B3A" />
+  <meta
+    name="description"
+    content="TASKORA — Personal Assignment Management System. Make Every Task Count."
+  />
+  <title>TASKORA — Make Every Task Count</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.jpeg" />
+ <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Inter:wght@400..700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <div class="app-shell" data-sidebar-open="false">
+    <aside class="sidebar glass-panel" aria-label="Navigasi utama">
+      <div class="sidebar__brand">
+        <div class="brand-mark" aria-hidden="true">T</div>
+        <div class="brand-text">
+          <span class="brand-name">TASKORA</span>
+          <span class="brand-tagline">Make Every Task Count.</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Menu aplikasi">
+        <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+          <span class="nav-item__icon" aria-hidden="true">◈</span>
+          <span class="nav-item__label">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="inbox">
+          <span class="nav-item__icon" aria-hidden="true">◫</span>
+          <span class="nav-item__label">Inbox</span>
+        </button>
+        <button type="button" class="nav-item" data-view="tasks">
+          <span class="nav-item__icon" aria-hidden="true">☰</span>
+          <span class="nav-item__label">All Tasks</span>
+        </button>
+        <button type="button" class="nav-item" data-view="calendar">
+          <span class="nav-item__icon" aria-hidden="true">◷</span>
+          <span class="nav-item__label">Calendar</span>
+        </button>
+        <button type="button" class="nav-item" data-view="board">
+          <span class="nav-item__icon" aria-hidden="true">◰</span>
+          <span class="nav-item__label">Task Board</span>
+        </button>
+        <button type="button" class="nav-item" data-view="analytics">
+          <span class="nav-item__icon" aria-hidden="true">◔</span>
+          <span class="nav-item__label">Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <span class="nav-item__icon" aria-hidden="true">⚙</span>
+          <span class="nav-item__label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer glass-subcard">
+        <span class="badge badge--mint">Phase 05</span>
+        <p class="sidebar__hint">PWA, Offline Mode &amp; Sync Queue aktif.</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-drawer hidden></div>
+
+    <div class="main-column">
+      <header class="topbar glass-topbar">
+        <div class="topbar__left">
+          <button
+            type="button"
+            class="icon-btn icon-btn--ghost mobile-menu-btn"
+            data-toggle-drawer
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <div class="greeting-group">
+            <h1 class="greeting-title" data-greeting>Selamat pagi</h1>
+            <p class="greeting-date" data-current-date>Memuat tanggal...</p>
+          </div>
+        </div>
+
+        <div class="topbar__right">
+          <button type="button" class="btn btn--primary btn--sm" data-open-quick-add>
+            <span aria-hidden="true">+</span>
+            <span>Quick Add</span>
+          </button>
+
+          <button
+            type="button"
+            class="profile-chip glass-pill"
+            data-view="settings"
+            aria-label="Profil dan pengaturan"
+          >
+            <span class="profile-chip__avatar" aria-hidden="true">U</span>
+            <span class="profile-chip__name">Pengguna</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div class="pwa-status-bar glass-card" role="status" aria-live="polite">
+          <div class="pwa-status-bar__info">
+            <span class="status-dot" data-network-dot></span>
+            <strong data-network-label>Online</strong>
+            <span data-sync-queue-text>Antrean sync: 0</span>
+          </div>
+          <button type="button" class="btn btn--secondary btn--xs" data-install-pwa hidden>
+            Install TASKORA
+          </button>
+        </div>
+
+        <!-- View 1: Dashboard -->
+        <section id="view-dashboard" class="view-section is-active" aria-label="Dashboard">
+          <div class="stats-grid" aria-label="Ringkasan statistik tugas">
+            <article class="stat-card glass-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Total Tasks</span>
+                <span class="stat-pill stat-pill--mint" aria-hidden="true">ALL</span>
+              </div>
+              <p class="stat-card__value" data-stat="total">0</p>
+              <p class="stat-card__meta">Seluruh tugas di database</p>
+            </article>
+
+            <article class="stat-card glass-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">In Progress</span>
+                <span class="stat-pill stat-pill--teal" aria-hidden="true">ACT</span>
+              </div>
+              <p class="stat-card__value" data-stat="in-progress">0</p>
+              <p class="stat-card__meta">Sedang dikerjakan</p>
+            </article>
+
+            <article class="stat-card glass-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Due Today</span>
+                <span class="stat-pill stat-pill--amber" aria-hidden="true">DUE</span>
+              </div>
+              <p class="stat-card__value" data-stat="due-today">0</p>
+              <p class="stat-card__meta">Tenggat hari ini</p>
+            </article>
+
+            <article class="stat-card glass-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Completed</span>
+                <span class="stat-pill stat-pill--frost" aria-hidden="true">DONE</span>
+              </div>
+              <p class="stat-card__value" data-stat="completed">0</p>
+              <p class="stat-card__meta">Terkonfirmasi selesai</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="dashboard-col-main">
+              <article class="panel glass-card">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Deadline Radar</h2>
+                    <p class="panel__subtitle">Tenggat dalam 72 jam ke depan</p>
+                  </div>
+                  <button type="button" class="link-btn" data-view="calendar">Calendar</button>
+                </div>
+                <div data-dashboard-radar></div>
+              </article>
+
+              <article class="panel glass-card">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Overdue Tracker</h2>
+                    <p class="panel__subtitle">Tugas melewati deadline &amp; belum Completed</p>
+                  </div>
+                  <span class="badge badge--outline" data-overdue-count>0</span>
+                </div>
+                <div data-dashboard-overdue></div>
+              </article>
+
+              <article class="panel glass-card">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Recent Assignments</h2>
+                    <p class="panel__subtitle">Tugas &amp; tanggung jawab terbaru</p>
+                  </div>
+                  <button type="button" class="link-btn" data-view="tasks">Lihat semua</button>
+                </div>
+                <div data-dashboard-recent></div>
+              </article>
+            </div>
+
+            <div class="dashboard-col-side">
+              <article class="panel glass-card">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Progress Overview</h2>
+                    <p class="panel__subtitle">Persentase status Completed</p>
+                  </div>
+                  <span class="badge badge--outline" data-progress-label>0%</span>
+                </div>
+
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  data-progress-bar
+                  aria-valuenow="0"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label="Persentase penyelesaian tugas"
+                >
+                  <div class="progress-track__fill" data-progress-fill style="width: 0%;"></div>
+                </div>
+                <p class="panel__note">
+                  Alur kerja: Capture → Organize → Execute → Remind → Review.
+                </p>
+              </article>
+
+              <article class="panel glass-card">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Completion History</h2>
+                    <p class="panel__subtitle">Riwayat tugas berstatus Completed</p>
+                  </div>
+                </div>
+                <div data-dashboard-history></div>
+              </article>
+
+              <article id="task-detail-panel" class="panel glass-card" aria-label="Task Detail"></article>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-inbox" class="view-section" aria-label="Assignment Inbox"></section>
+        <section id="view-tasks" class="view-section" aria-label="All Tasks"></section>
+        <section id="view-calendar" class="view-section" aria-label="Calendar"></section>
+        <section id="view-board" class="view-section" aria-label="Task Board"></section>
+
+        <section id="view-analytics" class="view-section" aria-label="Analytics">
+          <div class="panel glass-card">
+            <div class="panel__header">
+              <div>
+                <h2 class="panel__title">Analytics</h2>
+                <p class="panel__subtitle">Statistik penyelesaian, kategori, dan riwayat produktivitas</p>
+              </div>
+              <span class="badge badge--mint">Phase 07</span>
+            </div>
+            <div class="empty-state">
+              <p class="empty-state__title">Modul Analytics dijadwalkan pada Phase 07</p>
+              <p class="empty-state__desc">Data tugas sudah tersimpan di IndexedDB dan siap dianalisis.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-settings" class="view-section" aria-label="Settings & Profile"></section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="floating-bottom-nav glass-nav" aria-label="Navigasi bawah mobile">
+    <button type="button" class="bottom-nav-item is-active" data-view="dashboard" aria-current="page">
+      <span class="bottom-nav-item__icon" aria-hidden="true">◈</span>
+      <span class="bottom-nav-item__label">Home</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="inbox">
+      <span class="bottom-nav-item__icon" aria-hidden="true">◫</span>
+      <span class="bottom-nav-item__label">Inbox</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="tasks">
+      <span class="bottom-nav-item__icon" aria-hidden="true">☰</span>
+      <span class="bottom-nav-item__label">Tasks</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="calendar">
+      <span class="bottom-nav-item__icon" aria-hidden="true">◷</span>
+      <span class="bottom-nav-item__label">Calendar</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="settings">
+      <span class="bottom-nav-item__icon" aria-hidden="true">⚙</span>
+      <span class="bottom-nav-item__label">Profile</span>
+    </button>
+  </nav>
+
+  <dialog id="task-editor-dialog" class="glass-dialog" aria-labelledby="task-editor-title">
+    <div class="dialog__header">
+      <h2 id="task-editor-title" class="panel__title" data-editor-heading>Tambah Tugas</h2>
+      <button type="button" class="icon-btn icon-btn--ghost" data-close-editor aria-label="Tutup dialog">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <form data-task-editor-form novalidate>
+      <div class="task-form-grid">
+        <div class="form-field detail-item--full">
+          <label class="form-label" for="editor-title">Judul Tugas *</label>
+          <input id="editor-title" name="title" type="text" class="input-glass" required />
+          <p class="form-error" data-error="title" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="editor-category">Kategori</label>
+          <select id="editor-category" name="category" class="select-glass">
+            <option value="Uncategorized">Uncategorized</option>
+            <option value="School">School</option>
+            <option value="Coding">Coding</option>
+            <option value="Projects">Projects</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="editor-priority">Prioritas</label>
+          <select id="editor-priority" name="priority" class="select-glass">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="editor-status">Status</label>
+          <select id="editor-status" name="status" class="select-glass">
+            <option value="Inbox">Inbox</option>
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="editor-deadline">Deadline</label>
+          <input id="editor-deadline" name="deadline" type="datetime-local" class="input-glass" />
+          <p class="form-error" data-error="deadline" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="editor-source">Pemberi Tugas / Source</label>
+          <input id="editor-source" name="source" type="text" class="input-glass" placeholder="Guru, mentor, diri sendiri..." />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="editor-subject">Mata Pelajaran / Topik</label>
+          <input id="editor-subject" name="subject" type="text" class="input-glass" placeholder="Contoh: Matematika, Frontend..." />
+        </div>
+
+        <div class="form-field detail-item--full">
+          <label class="form-label" for="editor-description">Deskripsi / Instruksi</label>
+          <textarea id="editor-description" name="description" class="textarea-glass"></textarea>
+        </div>
+
+        <div class="form-field detail-item--full">
+          <label class="form-label" for="editor-notes">Catatan</label>
+          <textarea id="editor-notes" name="notes" class="textarea-glass"></textarea>
+        </div>
+      </div>
+
+      <div class="dialog__footer">
+        <button type="button" class="btn btn--secondary btn--sm" data-close-editor>Batal</button>
+        <button type="submit" class="btn btn--primary btn--sm">Simpan Tugas</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
